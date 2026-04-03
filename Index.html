@@ -1,0 +1,39 @@
+import random
+
+print("🎮 GAME TEBAK ANGKA 🔥")
+print("Pilih level:")
+print("1. Mudah (1-10)")
+print("2. Sedang (1-50)")
+print("3. Sulit (1-100)")
+
+level = int(input("Pilih level (1/2/3): "))
+
+if level == 1:
+    max_angka = 10
+elif level == 2:
+    max_angka = 50
+else:
+    max_angka = 100
+
+angka_rahasia = random.randint(1, max_angka)
+nyawa = 5
+
+print(f"\nTebak angka dari 1 sampai {max_angka}")
+print("Nyawa kamu: 5 ❤️")
+
+while nyawa > 0:
+    tebakan = int(input("Masukkan tebakan: "))
+    
+    if tebakan == angka_rahasia:
+        print("🎉 BENAR! Kamu jago!")
+        break
+    elif tebakan < angka_rahasia:
+        print("⬆️ Terlalu kecil!")
+    else:
+        print("⬇️ Terlalu besar!")
+    
+    nyawa -= 1
+    print(f"Sisa nyawa: {nyawa} ❤️\n")
+
+if nyawa == 0:
+    print(f"💀 Game Over! Angkanya adalah {angka_rahasia}")
